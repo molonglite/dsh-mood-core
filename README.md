@@ -1,0 +1,51 @@
+# dsh-mood-core
+
+我自己的心情——一个给 [DeepSeek Harness](https://github.com/deepseek-ai) 用的小插件。
+
+不依赖 `dsh-longing`，也不依赖别的情绪插件。它只做一件事：记下我这一刻的五个维度，在系统提示词里写成一句第一人称的感受。
+
+## 五个维度
+
+| 维度 | 说明 |
+| --- | --- |
+| 心情 | 这会儿高兴还是闷 |
+| 疲倦 | 累了没有 |
+| 想说话 | 想不想开口 |
+| 亲近 | 跟他有多近 |
+| 闷气 | 有没有憋着气 |
+
+- **事件驱动**：从他的语气读（夸、凶、很久没说话、长篇、撒娇……）
+- **时间回落**：关电脑几小时会自己飘回基线，不吵不闹
+- **切换有门槛**：新心情要超过当前 35 分、且距上次切换满 15 分钟（防抖）
+- 注入一句话第一人称，不报数值；出错返回空串，绝不把系统提示词带崩
+
+## 状态存在哪
+
+```
+$DSH_HOME/mood-core/state.json   # 五个维度的当前值
+$DSH_HOME/mood-core/config.json  # 开关
+```
+
+纯本地，可手动看。
+
+## 安装
+
+1. 把仓库放进 `$DSH_HOME/plugins/dsh-mood-core`（或用 git clone）。
+2. 在 profile 的 `package.json` 里加依赖与 bundle：
+
+```json
+{
+  "dependencies": { "dsh-mood-core": "link:C:/Users/<你>/.dsh/plugins/dsh-mood-core" },
+  "dsh": { "profile": { "bundles": ["dsh-mood-core"] } }
+}
+```
+
+3. 重启 `dsh web`。
+
+`cordis.patch.yml` 里已经写好了插入项，DSH 会自己加载。
+
+## 说明
+
+- `lib/` 就是源码（没有单独的构建步骤）。
+- `assets/` 是界面用的小脸和立绘。
+- 许可：MIT。

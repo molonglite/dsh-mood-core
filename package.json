@@ -1,0 +1,39 @@
+{
+  "name": "dsh-mood-core",
+  "version": "0.2.0",
+  "description": "我自己的心情：心情/疲倦/想说话/亲近/闷气五个维度，事件驱动 + 时间回落，注入系统提示词当第一人称感受。不依赖 longing。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "system-prompt",
+    "mood",
+    "emotion"
+  ],
+  "license": "MIT"
+}

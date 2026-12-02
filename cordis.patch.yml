@@ -1,0 +1,7 @@
+# DSH「我自己的心情」（dsh-mood-core）
+# 五个维度：心情 / 疲倦 / 想说话 / 亲近 / 闷气。
+# 事件驱动（他说话的语气）+ 时间回落（关电脑几小时会自己飘回基线），注入系统提示词。
+# 状态在 $DSH_HOME/mood-core/state.json，开关在 $DSH_HOME/mood-core/config.json。
+- insert:
+    - id: mood-core
+      name: 'dsh-mood-core'
