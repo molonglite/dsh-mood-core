@@ -30,10 +30,10 @@ function 装挂饰() {
   try { if (localStorage.getItem(存键) && !读位置()) localStorage.removeItem(存键) } catch {}
 
   const 脸 = (键) => {
-    if (键 === 'happy' || 键 === 'soft') return 'face-great.png'
-    if (键 === 'calm' || 键 === 'curious' || 键 === 'focused') return 'face-good.png'
-    if (键 === 'annoyed' || 键 === 'sulk' || 键 === 'lonely') return 'face-worry.png'
-    if (键 === 'down' || 键 === 'tired') return 'face-sad.png'
+    if (键 === 'happy' || 键 === 'proud' || 键 === 'expect') return 'face-great.png'
+    if (键 === 'relaxed' || 键 === 'curious' || 键 === 'focused') return 'face-good.png'
+    if (键 === 'annoyed' || 键 === 'wronged' || 键 === 'lonely') return 'face-worry.png'
+    if (键 === 'tired') return 'face-sad.png'
     return 'face-ok.png'
   }
 
@@ -85,7 +85,7 @@ function 装挂饰() {
   let 开 = false
   let 脸模式 = false
   let 数据 = null
-  let 当前心情 = 'calm'
+  let 当前心情 = 'relaxed'
 
   const 画 = () => {
     if (!数据) return

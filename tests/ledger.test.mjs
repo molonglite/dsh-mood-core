@@ -3,18 +3,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { 判定 } from '../lib/index.js'
 
-const 基线 = { calm: 26, happy: 22, curious: 20, focused: 22, tired: 15, annoyed: 9, down: 9, lonely: 8, soft: 9, sulk: 8 }
+const 基线 = { relaxed: 26, happy: 22, curious: 20, focused: 22, tired: 15, annoyed: 9, wronged: 9, lonely: 8, expect: 9, proud: 9 }
 
 function 新底(现在) {
   return {
     分数: { ...基线 },
-    当前: 'calm',
+    当前: 'relaxed',
     疲倦: 15,
     想说话: 50,
     亲近: 30,
     闷气: 0,
     上次更新: 现在,
-    上次他说话: now0(现在),
+    上次他说话: 现在,
     上次切换: 0,
     今日轮数: 0,
     上次被碰: 0,
@@ -22,7 +22,6 @@ function 新底(现在) {
     攒账: { 好话: 0, 难听: 0 },
   }
 }
-const now0 = (t) => t
 
 test('好话攒够 3 笔才涨 happy', () => {
   const t = Date.now()
